@@ -1,0 +1,8 @@
+# Leave out everything, except the lines that start with "!".
+*
+!requirements.txt
+!pyproject.toml
+!src/
+!models/
+**/__pycache__/
+**/*.egg-info/

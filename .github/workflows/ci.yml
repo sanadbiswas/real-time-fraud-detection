@@ -30,3 +30,22 @@ jobs:
       # The tests train a small model on made-up data, so CI needs no Kaggle account.
       - name: Run the tests
         run: python -m pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build -t fraud-api .
+      - name: Start it and send one payment
+        run: |
+          docker run --detach --publish 8000:8000 --name api fraud-api
+          curl --fail --silent --retry 10 --retry-delay 1 --retry-all-errors \
+            http://localhost:8000/health
+          curl --fail --silent --header "Content-Type: application/json" \
+            --data '{"transaction_id": "ci", "event_time": 0, "amount": 50, "card": 1}' \
+            http://localhost:8000/score
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker logs api
