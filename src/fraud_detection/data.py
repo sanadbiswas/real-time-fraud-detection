@@ -1,11 +1,17 @@
-"""Load the payments and split them by time."""
+"""Load the payments, add the history features and split them by time."""
+
+import logging
 
 import numpy as np
 import pandas as pd
 
 from fraud_detection.config import (
+    ADDRESS,
     AMOUNT,
+    CARD,
+    CARD_AGE_DAYS,
     DAY,
+    FEATURES_FILE,
     FIT_END_DAY,
     ID,
     IDENTITY_FILE,
@@ -16,6 +22,9 @@ from fraud_detection.config import (
     TRANSACTIONS_FILE,
     VALIDATION_END_DAY,
 )
+from fraud_detection.history import CardHistory, card_key, time_features
+
+logger = logging.getLogger(__name__)
 
 
 def load_raw() -> pd.DataFrame:
@@ -32,6 +41,30 @@ def load_raw() -> pd.DataFrame:
     to_shrink = frame.select_dtypes("float64").columns.drop(AMOUNT, errors="ignore")
     frame = frame.astype(dict.fromkeys(to_shrink, "float32"))
     return frame.sort_values([TIME, ID], ignore_index=True)
+
+
+def add_history(frame: pd.DataFrame) -> pd.DataFrame:
+    """Replay the payments in time order and add the features the API would see."""
+    history = CardHistory()
+    rows = []
+    columns = [TIME, AMOUNT, CARD, ADDRESS, CARD_AGE_DAYS]
+    for time, amount, card, address, card_age in zip(
+        *(frame[name].tolist() for name in columns), strict=True
+    ):
+        key = card_key(time, card, address, card_age)
+        # The order matters: first look at the past, then add this payment.
+        rows.append(history.features(key, time, amount) | time_features(time))
+        history.add(key, time, amount)
+    new = pd.DataFrame(rows, index=frame.index).astype("float32")
+    return pd.concat([frame, new], axis=1)
+
+
+def load_features() -> pd.DataFrame:
+    """Return the payments with all features. The first call saves them to disk."""
+    if not FEATURES_FILE.exists():
+        logger.info("Building the features (only the first time)...")
+        add_history(load_raw()).to_parquet(FEATURES_FILE)
+    return pd.read_parquet(FEATURES_FILE)
 
 
 def split_by_time(frame: pd.DataFrame) -> dict[str, pd.DataFrame]:

@@ -3,10 +3,11 @@
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from fraud_detection.config import ID, NON_FEATURES, TIME
-from fraud_detection.data import load_raw, split_by_time, split_xy
+from fraud_detection.data import add_history, load_raw, split_by_time, split_xy
 
 sys.path.append(str(Path(__file__).parents[1] / "scripts"))
 from make_sample_data import make_sample
@@ -36,3 +37,11 @@ def test_periods_do_not_overlap_and_cover_everything(frame):
 def test_label_and_time_are_not_inputs(frame):
     X, _ = split_xy(frame)
     assert not set(NON_FEATURES) & set(X.columns)
+
+
+def test_history_ignores_the_future(frame):
+    """Features of early payments stay the same when later payments are removed."""
+    early = len(frame) // 2
+    everything = add_history(frame).head(early)
+    past_only = add_history(frame.head(early))
+    pd.testing.assert_frame_equal(everything, past_only)

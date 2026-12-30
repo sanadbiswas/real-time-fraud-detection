@@ -6,15 +6,20 @@ from pathlib import Path
 DATA_DIR = Path("data")
 TRANSACTIONS_FILE = DATA_DIR / "train_transaction.csv"
 IDENTITY_FILE = DATA_DIR / "train_identity.csv"
+FEATURES_FILE = DATA_DIR / "features.parquet"
 
 # --- Columns of the IEEE-CIS data --------------------------------------------
 ID = "TransactionID"
 TARGET = "isFraud"
 TIME = "TransactionDT"  # seconds from a fixed, unpublished start date
 AMOUNT = "TransactionAmt"  # US dollars
+CARD = "card1"
+ADDRESS = "addr1"
+CARD_AGE_DAYS = "D1"  # days since the card was first seen (our reading of D1)
 NON_FEATURES = [ID, TARGET, TIME]
 
-DAY = 24 * 3_600
+HOUR = 3_600
+DAY = 24 * HOUR
 
 # --- Time split: train on the past, test on the future -----------------------
 # The data covers about 182 days. Each period ends where the next one starts.
