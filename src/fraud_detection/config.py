@@ -8,6 +8,11 @@ TRANSACTIONS_FILE = DATA_DIR / "train_transaction.csv.zip"  # pandas reads zip f
 IDENTITY_FILE = DATA_DIR / "train_identity.csv.zip"
 FEATURES_FILE = DATA_DIR / "features.parquet"
 SELECTED_FEATURES_PATH = Path("reports/selected_features.json")
+BEST_PARAMS_PATH = Path("reports/best_params.json")
+VALIDATION_METRICS_PATH = Path("reports/validation_metrics.json")
+
+MODEL_PATH = Path("models/model.ubj")
+ENCODER_PATH = Path("models/encoder.json")
 
 # --- Columns of the IEEE-CIS data --------------------------------------------
 ID = "TransactionID"
@@ -37,4 +42,8 @@ ALPHA = 0.10
 N_PERMUTATIONS = 200
 SELECTION_ROWS = 100_000  # a random sample, because the test fits 201 models
 
+# --- Model -------------------------------------------------------------------
 RANDOM_STATE = 42
+N_TRIALS = 25
+MAX_TREES = 2_000
+EARLY_STOPPING_ROUNDS = 50

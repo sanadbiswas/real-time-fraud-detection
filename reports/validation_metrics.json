@@ -1,0 +1,23 @@
+{
+ "models": {
+  "XGBoost, all features": {
+   "pr_auc": 0.6146,
+   "roc_auc": 0.9279,
+   "n_features": 439,
+   "n_trees": 466,
+   "one_row_ms": 0.156
+  },
+  "XGBoost, selected features": {
+   "pr_auc": 0.6137,
+   "roc_auc": 0.93,
+   "n_features": 119,
+   "n_trees": 533,
+   "one_row_ms": 0.193
+  },
+  "Logistic regression, selected features": {
+   "pr_auc": 0.3985,
+   "roc_auc": 0.8264,
+   "n_features": 119
+  }
+ }
+}
