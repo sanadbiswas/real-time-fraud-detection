@@ -75,7 +75,7 @@ curl http://localhost:8000/score -H "Content-Type: application/json" -d '{
 {"transaction_id":"demo-1","decision":"review","fraud_probability":0.09695,"expected_loss":26.66}
 ```
 
-The payment has a fraud probability of only 10%, but at $250 the expected loss is $27, so it is worth a $10 check. `/explain` names the features behind a score, `/drift` compares live payments with a normal month, and `/docs` shows a page to try everything.
+The payment has a fraud probability of only 10%, but at $250 the expected loss is $27, so it is worth a $10 check. Send the same payment again and the probability rises to 14%, because the API now remembers the first one. `/explain` names the features behind a score, `/drift` compares live payments with a normal month, and `/docs` shows a page to try everything.
 
 ## Run the training
 

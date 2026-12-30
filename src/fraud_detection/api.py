@@ -4,6 +4,7 @@ from functools import lru_cache
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 
 from fraud_detection.schemas import Decision, Explanation, Payment
 from fraud_detection.scorer import Scorer
@@ -40,6 +41,12 @@ def checked_row(payment: Payment, scorer: Scorer) -> dict[str, Any]:
 # The endpoints are `async def`, so they run one after the other in one thread and two
 # payments can never change the card history at the same time. Each takes about a
 # millisecond, so nobody waits long.
+
+
+@app.get("/", include_in_schema=False)
+async def home() -> RedirectResponse:
+    """Send visitors of the main address to the page where they can try the API."""
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")

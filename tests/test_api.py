@@ -7,6 +7,11 @@ def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
 
 
+def test_main_address_opens_the_docs(client):
+    answer = client.get("/", follow_redirects=False)
+    assert answer.headers["location"] == "/docs"
+
+
 def test_score(client, payment):
     answer = client.post("/score", json=payment)
     assert answer.status_code == 200
