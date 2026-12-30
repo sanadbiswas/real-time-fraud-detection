@@ -10,11 +10,14 @@ FEATURES_FILE = DATA_DIR / "features.parquet"
 SELECTED_FEATURES_PATH = Path("reports/selected_features.json")
 BEST_PARAMS_PATH = Path("reports/best_params.json")
 VALIDATION_METRICS_PATH = Path("reports/validation_metrics.json")
+TEST_METRICS_PATH = Path("reports/test_metrics.json")
+SPLIT_COMPARISON_PATH = Path("reports/split_comparison.json")
 COST_PLOT_PATH = Path("reports/cost_curve.png")
 
 MODEL_PATH = Path("models/model.ubj")
 ENCODER_PATH = Path("models/encoder.json")
 POLICY_PATH = Path("models/policy.json")
+DRIFT_REFERENCE_PATH = Path("models/drift_reference.json")
 
 # --- Columns of the IEEE-CIS data --------------------------------------------
 ID = "TransactionID"
@@ -54,3 +57,14 @@ EARLY_STOPPING_ROUNDS = 50
 CHARGEBACK_FEE = 25.0  # paid to the bank for each fraud we miss, plus the amount
 ALERT_COST = 10.0  # analyst time and customer friction for each alert
 ALERT_COST_SCENARIOS = [5.0, 10.0, 20.0]
+
+# --- Evaluation --------------------------------------------------------------
+N_BOOTSTRAP = 1_000
+
+# --- Drift -------------------------------------------------------------------
+N_BINS = 10
+PSI_WATCH = 0.10  # common rule of thumb: below 0.10 is stable
+PSI_ALERT = 0.25  # above 0.25 is a large change
+MAX_DRIFTED_SHARE = 0.20  # retrain if more than this share of features drifted
+DRIFT_WINDOW = 5_000
+MIN_DRIFT_ROWS = 500

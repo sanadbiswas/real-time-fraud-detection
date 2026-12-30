@@ -17,6 +17,7 @@ from fraud_detection.config import (
     AMOUNT,
     BEST_PARAMS_PATH,
     COST_PLOT_PATH,
+    DRIFT_REFERENCE_PATH,
     ENCODER_PATH,
     MODEL_PATH,
     POLICY_PATH,
@@ -25,6 +26,7 @@ from fraud_detection.config import (
 )
 from fraud_detection.costs import Policy, best_policy, cost_curve, row_costs
 from fraud_detection.data import load_features, split_by_time, split_xy
+from fraud_detection.drift import DriftReference
 from fraud_detection.features import Encoder
 from fraud_detection.model import build_logistic, build_xgboost, find_n_trees
 
@@ -65,6 +67,7 @@ def plot_costs(
     ax.axvline(chosen, color="gray", linestyle="--", label="Chosen rule")
     ax.set(
         xlim=(0, 20),
+        ylim=(0, None),
         xlabel="Payments sent to review (%)",
         ylabel="Cost per 1,000 payments ($)",
         title="Cost on the validation period",
@@ -150,11 +153,14 @@ def main() -> None:
             "cost_per_1000": round(cost / thousands, 2),
         }
 
-    # 4. Save the model and the rule.
+    # 4. Save the model, the rule and the picture of a normal month.
     MODEL_PATH.parent.mkdir(exist_ok=True)
     model.save_model(MODEL_PATH)
     encoder.save(ENCODER_PATH)
     policy.save(POLICY_PATH)
+    DriftReference.fit(selected, encoded.to_numpy(), probability).save(
+        DRIFT_REFERENCE_PATH
+    )
     plot_costs(probability, fraud, amount, policy)
     VALIDATION_METRICS_PATH.write_text(json.dumps(metrics, indent=1) + "\n")
     logger.info(json.dumps(metrics, indent=1))

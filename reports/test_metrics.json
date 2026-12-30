@@ -1,0 +1,91 @@
+{
+ "payments": 92427,
+ "days": 32,
+ "fraud_rate": 0.0348,
+ "pr_auc": 0.5532,
+ "pr_auc_95_interval": [
+  0.5122,
+  0.5899
+ ],
+ "roc_auc": 0.911,
+ "alert_rate": 0.0888,
+ "precision": 0.2495,
+ "recall_payments": 0.6377,
+ "recall_dollars": 0.7992,
+ "cost_per_1000": {
+  "no_model": 6143.09,
+  "review_largest_amounts": 4019.04,
+  "model_probability_0.5": 4749.95,
+  "model_cost_based_rule": 2262.03
+ },
+ "saved_per_1000_versus": {
+  "no_model": {
+   "dollars": 3881.06,
+   "95_interval": [
+    3307.2448,
+    4471.7965
+   ]
+  },
+  "review_largest_amounts": {
+   "dollars": 1757.01,
+   "95_interval": [
+    1518.6927,
+    2010.0148
+   ]
+  },
+  "model_probability_0.5": {
+   "dollars": 2487.92,
+   "95_interval": [
+    2088.3653,
+    2933.5667
+   ]
+  }
+ },
+ "by_week": [
+  {
+   "week": 1,
+   "payments": 22071,
+   "pr_auc": 0.6054,
+   "saved_per_1000": 3471.9,
+   "score_psi": 0.0022,
+   "drifted_share": 0.0,
+   "status": "stable"
+  },
+  {
+   "week": 2,
+   "payments": 20726,
+   "pr_auc": 0.5165,
+   "saved_per_1000": 2604.85,
+   "score_psi": 0.0068,
+   "drifted_share": 0.0,
+   "status": "stable"
+  },
+  {
+   "week": 3,
+   "payments": 20332,
+   "pr_auc": 0.5194,
+   "saved_per_1000": 3309.52,
+   "score_psi": 0.0124,
+   "drifted_share": 0.0,
+   "status": "stable"
+  },
+  {
+   "week": 4,
+   "payments": 19010,
+   "pr_auc": 0.6088,
+   "saved_per_1000": 5221.97,
+   "score_psi": 0.0048,
+   "drifted_share": 0.0,
+   "status": "stable"
+  },
+  {
+   "week": 5,
+   "payments": 10288,
+   "pr_auc": 0.4841,
+   "saved_per_1000": 5981.67,
+   "score_psi": 0.0068,
+   "drifted_share": 0.0,
+   "status": "stable"
+  }
+ ]
+}
