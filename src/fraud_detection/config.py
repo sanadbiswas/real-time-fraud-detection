@@ -10,9 +10,11 @@ FEATURES_FILE = DATA_DIR / "features.parquet"
 SELECTED_FEATURES_PATH = Path("reports/selected_features.json")
 BEST_PARAMS_PATH = Path("reports/best_params.json")
 VALIDATION_METRICS_PATH = Path("reports/validation_metrics.json")
+COST_PLOT_PATH = Path("reports/cost_curve.png")
 
 MODEL_PATH = Path("models/model.ubj")
 ENCODER_PATH = Path("models/encoder.json")
+POLICY_PATH = Path("models/policy.json")
 
 # --- Columns of the IEEE-CIS data --------------------------------------------
 ID = "TransactionID"
@@ -47,3 +49,8 @@ RANDOM_STATE = 42
 N_TRIALS = 25
 MAX_TREES = 2_000
 EARLY_STOPPING_ROUNDS = 50
+
+# --- Dollar costs (assumptions, change them for a real business) -------------
+CHARGEBACK_FEE = 25.0  # paid to the bank for each fraud we miss, plus the amount
+ALERT_COST = 10.0  # analyst time and customer friction for each alert
+ALERT_COST_SCENARIOS = [5.0, 10.0, 20.0]

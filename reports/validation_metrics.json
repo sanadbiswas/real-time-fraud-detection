@@ -4,20 +4,51 @@
    "pr_auc": 0.6146,
    "roc_auc": 0.9279,
    "n_features": 439,
-   "n_trees": 466,
-   "one_row_ms": 0.156
+   "n_trees": 466
   },
   "XGBoost, selected features": {
    "pr_auc": 0.6137,
    "roc_auc": 0.93,
    "n_features": 119,
-   "n_trees": 533,
-   "one_row_ms": 0.193
+   "n_trees": 533
   },
   "Logistic regression, selected features": {
    "pr_auc": 0.3985,
    "roc_auc": 0.8264,
    "n_features": 119
+  }
+ },
+ "policy": {
+  "rule": "expected_loss",
+  "threshold": 7.84614646807313,
+  "alert_rate": 0.0801952830527336,
+  "mean_probability": 0.02681776052868609,
+  "fraud_rate": 0.03410273898840507
+ },
+ "cost_per_1000": {
+  "no model": 6387.35,
+  "best probability rule": 2348.65,
+  "best expected_loss rule": 2012.13,
+  "probability >= 0.5": 4519.52
+ },
+ "alert_cost_scenarios": {
+  "$5": {
+   "rule": "expected_loss",
+   "threshold": 3.3198,
+   "alert_rate": 0.1515,
+   "cost_per_1000": 1408.41
+  },
+  "$10": {
+   "rule": "expected_loss",
+   "threshold": 7.8461,
+   "alert_rate": 0.0802,
+   "cost_per_1000": 2012.13
+  },
+  "$20": {
+   "rule": "expected_loss",
+   "threshold": 12.2118,
+   "alert_rate": 0.0578,
+   "cost_per_1000": 2708.91
   }
  }
 }
