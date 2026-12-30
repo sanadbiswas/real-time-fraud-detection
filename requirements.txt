@@ -1,2 +1,4 @@
 numpy
 xgboost==3.5.0
+fastapi==0.170.3
+uvicorn==0.58.0

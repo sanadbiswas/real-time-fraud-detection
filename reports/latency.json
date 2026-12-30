@@ -1,0 +1,10 @@
+{
+ "requests": 5000,
+ "features_read_by_model": 119,
+ "history_features_used": 2,
+ "p50_ms": 1.63,
+ "p95_ms": 2.13,
+ "p99_ms": 3.11,
+ "setup": "one client, same machine, one request at a time",
+ "machine": "Linux x86_64"
+}

@@ -12,6 +12,7 @@ BEST_PARAMS_PATH = Path("reports/best_params.json")
 VALIDATION_METRICS_PATH = Path("reports/validation_metrics.json")
 TEST_METRICS_PATH = Path("reports/test_metrics.json")
 SPLIT_COMPARISON_PATH = Path("reports/split_comparison.json")
+LATENCY_PATH = Path("reports/latency.json")
 COST_PLOT_PATH = Path("reports/cost_curve.png")
 
 MODEL_PATH = Path("models/model.ubj")
@@ -68,3 +69,6 @@ PSI_ALERT = 0.25  # above 0.25 is a large change
 MAX_DRIFTED_SHARE = 0.20  # retrain if more than this share of features drifted
 DRIFT_WINDOW = 5_000
 MIN_DRIFT_ROWS = 500
+
+# --- API ---------------------------------------------------------------------
+N_REASONS = 5  # features named by /explain
