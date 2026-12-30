@@ -1,3 +1,5 @@
 -r requirements.txt
 pandas==3.1.2
 pyarrow==26.0.1
+scikit-learn==1.10.0
+xgb-feature-significance @ https://github.com/sanadbiswas/xgboost-feature-significance/archive/3816be7b45391c6355951b7fe1e6d90bf2b59d91.zip

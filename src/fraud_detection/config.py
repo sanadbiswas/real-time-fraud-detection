@@ -4,9 +4,10 @@ from pathlib import Path
 
 # --- Files -------------------------------------------------------------------
 DATA_DIR = Path("data")
-TRANSACTIONS_FILE = DATA_DIR / "train_transaction.csv"
-IDENTITY_FILE = DATA_DIR / "train_identity.csv"
+TRANSACTIONS_FILE = DATA_DIR / "train_transaction.csv.zip"  # pandas reads zip files
+IDENTITY_FILE = DATA_DIR / "train_identity.csv.zip"
 FEATURES_FILE = DATA_DIR / "features.parquet"
+SELECTED_FEATURES_PATH = Path("reports/selected_features.json")
 
 # --- Columns of the IEEE-CIS data --------------------------------------------
 ID = "TransactionID"
@@ -27,5 +28,13 @@ FIT_END_DAY = 90  # days before this: feature selection and model fitting
 TRAIN_END_DAY = 120  # 90 to 120: tuning. The final model is fitted on 0 to 120
 VALIDATION_END_DAY = 150  # 120 to 150: comparing models and choosing the threshold
 # From day 150 to the end: the test period, scored once.
+
+# --- Features ----------------------------------------------------------------
+MIN_CATEGORY_COUNT = 100  # rarer categories share one code
+
+# --- Feature selection -------------------------------------------------------
+ALPHA = 0.10
+N_PERMUTATIONS = 200
+SELECTION_ROWS = 100_000  # a random sample, because the test fits 201 models
 
 RANDOM_STATE = 42
