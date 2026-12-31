@@ -4,6 +4,8 @@
 
 A model and an API that decide, for each online payment, whether a person should check it. The model learns from past payments, is tested on later ones, and raises an alert when the expected loss in dollars is larger than the cost of a check.
 
+**Try it:** [live API](https://real-time-fraud-detection-oauz.onrender.com/docs). It runs on a free plan and sleeps when nobody uses it, so the first page can take about a minute.
+
 ## Results
 
 One final test on the last 32 days: 92,427 payments, 3.5% of them fraud. The model, the features and the alert rule were frozen before.
@@ -18,7 +20,7 @@ One final test on the last 32 days: 92,427 payments, 3.5% of them fraud. The mod
 - It saves **$3,881 per 1,000 payments** compared with no model (95% interval $3,307 to $4,472), a 63% lower cost.
 - It checks 8.9% of the payments and stops 64% of the frauds, which hold 80% of the fraud dollars. One alert in four is a fraud.
 - PR-AUC is **0.553** (95% interval 0.512 to 0.590). A random guess scores 0.035. ROC-AUC is 0.911.
-- The API answers in **2.1 ms (p95)**, measured with one client on the same machine.
+- The API answers in **2.1 ms (p95)**, measured with one client on the same machine. The free live service is slower.
 
 The dollar amounts depend on two assumptions: a missed fraud costs the amount plus a $25 fee, and each alert costs $10. They also assume that a check always stops the fraud.
 
